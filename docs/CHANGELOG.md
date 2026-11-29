@@ -1,5 +1,9 @@
 # XPENG Dashboard changelog
 
+## v1.0.15 — Stable (2026-11-29)
+
+- The page scrolls again while a pop-up is open (it was locked in v1.0.14). The pop-up stays in its place on the card and moves with the card. The pop-up header keeps the v1.0.14 fix (no dark block). No changes to options, entities or vehicle commands.
+
 ## v1.0.14 — Stable (2026-11-29)
 
 - Pop-up header: no dark block behind the title and Back button; the header sits on the pop-up's own glass.
