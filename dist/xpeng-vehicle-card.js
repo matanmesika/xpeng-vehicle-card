@@ -5484,6 +5484,10 @@ background:transparent!important;
 @keyframes xp-cable-flow{to{stroke-dashoffset:calc(var(--xp-cyc) * -1)}}
 .xp-charge-cable-real .xp-cable-pulse{animation:xp-cable-flow 1.4s linear infinite}
 @media (prefers-reduced-motion:reduce){.xp-charge-cable-real .xp-cable-pulse{animation:none;opacity:.55}}
+/* Pop-ups follow the theme: the surface and blur come from --card-popup-background and
+   --card-popup-backdrop-filter. Without these theme variables the original look is kept. */
+.xp-scene .xp-ux-modal{background:var(--card-popup-background,linear-gradient(145deg,rgba(4,17,32,.82),rgba(5,24,42,.76)))!important;backdrop-filter:var(--card-popup-backdrop-filter,blur(17px));-webkit-backdrop-filter:var(--card-popup-backdrop-filter,blur(17px))}
+.xp-scene .xp-ux-modal .xp-ux-modal-head{background:var(--card-popup-background,linear-gradient(180deg,#07182b 80%,#07182b00))}
 
 `;
 // Retain legacy manual entity mapping for older YAML; new configs are automatic.
