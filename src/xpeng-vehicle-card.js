@@ -5489,8 +5489,6 @@ background:transparent!important;
 .xp-scene .xp-ux-modal{background:var(--card-popup-background,rgba(4,17,32,.6))!important;backdrop-filter:var(--card-popup-backdrop-filter,blur(10px) saturate(1.2));-webkit-backdrop-filter:var(--card-popup-backdrop-filter,blur(10px) saturate(1.2))}
 /* The pop-up header sits on the pop-up's own glass: a second surface layer drew a dark block. */
 .xp-scene .xp-ux-modal .xp-ux-modal-head{background:transparent}
-/* A scroll that reaches the end of a pop-up's content stays in the pop-up (touch). */
-.xp-scene .xp-ux-modal,.xp-scene .xp-ux-modal-content{overscroll-behavior:contain}
 .xp-meta-popover{background:var(--card-popup-background,rgba(6,24,41,.6))!important;backdrop-filter:var(--card-popup-backdrop-filter,blur(10px) saturate(1.2));-webkit-backdrop-filter:var(--card-popup-backdrop-filter,blur(10px) saturate(1.2))}
 
 `;
@@ -6952,31 +6950,11 @@ class XpengVehicleCard extends HTMLElement{
    this._xpManualCharging=false;this._xpChargingDismissed=this.xpChargingActive();
    this._xpNotice='';this.render();
  }
- // While a pop-up is open the page behind it does not scroll (like Home Assistant's own dialogs):
- // wheel, touch and scroll keys only move a scroller inside the pop-up that can still move that way.
- xpLockPageScroll(event){
-  const modal=this.shadowRoot?.querySelector('.xp-ux-modal');
-  if(!modal||!this.isConnected)return;
-  const target=event.composedPath()[0];
-  if(event.type==='keydown'){
-   if(target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName)))return;
-   if(event.key===' '&&target instanceof HTMLElement&&(target.tagName==='BUTTON'||target.hasAttribute('role')))return;
-   if(!['PageUp','PageDown','Home','End',' ','ArrowUp','ArrowDown'].includes(event.key))return;
-  }
-  const path=event.composedPath();
-  if(!path.includes(modal)){event.preventDefault();return;}
-  const dy=event instanceof WheelEvent?event.deltaY:event instanceof KeyboardEvent?(['PageUp','Home','ArrowUp'].includes(event.key)||(event.key===' '&&event.shiftKey)?-1:1):0;
-  const scroller=path.find(n=>n instanceof HTMLElement&&modal.contains(n)&&n.scrollHeight>n.clientHeight&&/(auto|scroll)/.test(getComputedStyle(n).overflowY)
-   &&(dy===0||(dy<0?n.scrollTop>0:n.scrollTop+n.clientHeight<n.scrollHeight-1)));
-  if(!scroller)event.preventDefault();
- }
  connectedCallback(){if(this._hass)this.xpWarmMapHelpers();
-  if(!this._xpScrollLock){this._xpScrollLock=(event)=>this.xpLockPageScroll(event);}
-  for(const type of ['wheel','touchmove','keydown'])window.addEventListener(type,this._xpScrollLock,{capture:true,passive:false});
   if(typeof ResizeObserver!=='undefined'&&!this._xpFitResizeObserver){
    this._xpFitResizeObserver=new ResizeObserver(()=>{this.xpFitModalContent();this.xpLayoutCable();});
   }if(!this._fullscreenHandler){this._fullscreenHandler=()=>{if(!document.fullscreenElement&&this._expanded){this._expanded=false;this.render();}};}document.addEventListener('fullscreenchange',this._fullscreenHandler);}
- disconnectedCallback(){if(this._xpScrollLock)for(const type of ['wheel','touchmove','keydown'])window.removeEventListener(type,this._xpScrollLock,{capture:true});this._xpFitResizeObserver?.disconnect();this._xpFitResizeObserver=null;this._xpObservedCard=null;if(this._fullscreenHandler)document.removeEventListener('fullscreenchange',this._fullscreenHandler);}
+ disconnectedCallback(){this._xpFitResizeObserver?.disconnect();this._xpFitResizeObserver=null;this._xpObservedCard=null;if(this._fullscreenHandler)document.removeEventListener('fullscreenchange',this._fullscreenHandler);}
  toggleFullScreen(){this._expanded=!this._expanded;if(this._expanded&&this.requestFullscreen){this.requestFullscreen().catch(()=>{});}else if(!this._expanded&&document.fullscreenElement===this){document.exitFullscreen().catch(()=>{});}this.render();}
  setConfig(config){
   if(!config||typeof config!=='object')throw Error('XPENG card configuration required');
