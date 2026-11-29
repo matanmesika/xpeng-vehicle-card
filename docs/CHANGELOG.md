@@ -1,5 +1,9 @@
 # XPENG Dashboard changelog
 
+## v1.0.12 — Stable (2026-11-29)
+
+- Pop-ups follow the Home Assistant theme: the surface and blur of the card's pop-up windows (Climate, Maintenance, Location and the others) come from the theme variables `--card-popup-background` and `--card-popup-backdrop-filter`. Themes without these variables keep the original look. CSS only; no changes to options, entities or vehicle commands.
+
 ## v1.0.11 — Stable (2026-11-28)
 
 - Faster on phones and the Raspberry Pi: the card no longer rebuilds itself every time any entity in Home Assistant changes, only when one of its own entities (or the language) changes, plus once every 30 seconds. Icons no longer flash and taps are not lost while other devices update.
