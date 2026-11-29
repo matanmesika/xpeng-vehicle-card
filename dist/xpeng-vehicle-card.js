@@ -604,7 +604,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 .xp-station{right:5%;bottom:22%;height:13%;min-width:40px;font-size:16px}
 }
 .xp-meta-tools{position:relative;z-index:25;flex:none;display:flex;align-items:center}
-.xp-meta-popover{position:absolute;right:0;top:calc(100% + 9px);width:min(275px,82vw);border:1px solid #6580a388;border-radius:12px;background:#061829f3;padding:12px 14px;box-shadow:0 12px 35px #000b;backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:9px}
+.xp-meta-popover{position:absolute;right:0;top:calc(100% + 9px);width:min(275px,82vw);border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,#6580a388);border-radius:var(--ha-card-border-radius,12px);background:var(--ha-dialog-surface-background,#061829f3);padding:12px 14px;box-shadow:var(--dialog-box-shadow,0 12px 35px #000b);-webkit-backdrop-filter:var(--ha-dialog-surface-backdrop-filter,blur(12px));backdrop-filter:var(--ha-dialog-surface-backdrop-filter,blur(12px));display:flex;flex-direction:column;gap:9px}
 .xp-meta-field{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .xp-meta-field+.xp-meta-field{padding-top:9px;border-top:1px solid #7399c044}
 .xp-meta-popover small{font-size:11px;color:#b1c0d3}
@@ -646,7 +646,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 .xp-ux-dock-action ha-icon{color:#99caff}
 .xp-ux-dock-action small{font-size:10px;white-space:nowrap}
 .xp-ux-dock-action:hover,.xp-ux-dock-action:focus-visible{border-color:#1debca;background:#124965}
-.xp-ux-modal{position:absolute;z-index:35;inset:2% 2.5%;padding:16px 20px 25px;overflow:auto;overscroll-behavior:contain;direction:rtl}
+.xp-ux-modal{position:absolute;z-index:35;inset:2% 2.5%;padding:16px 20px 25px;overflow:auto;overscroll-behavior:contain;direction:rtl;background:var(--ha-dialog-surface-background,rgba(2,11,21,.82));border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,#6580a388);border-radius:var(--ha-card-border-radius,24px);-webkit-backdrop-filter:var(--ha-dialog-surface-backdrop-filter,blur(14px));backdrop-filter:var(--ha-dialog-surface-backdrop-filter,blur(14px))}
 .xp-ux-modal-head{display:flex;align-items:center;gap:15px}
 .xp-ux-modal-head h2{margin:0;flex:1;}
 .xp-ux-modal-head span{color:#b4c8df;font-size:13px}
@@ -659,7 +659,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 .xp-ux-cabin small{display:block;text-align:center;color:#b2c4d9;padding:4px;font-size:10px}
 .xp-ux-hotspot{position:absolute;border:1px solid #88c5ff;color:#fff;background:#194879db;border-radius:50%;width:37px;height:37px;display:grid;place-items:center;box-shadow:0 0 17px #007ee95b}
 .xp-ux-wheel{top:12%;left:21%}.xp-ux-driver{top:49%;left:25%}.xp-ux-passenger{top:49%;right:25%}.xp-ux-rear{bottom:8%;left:50%}
-.xp-ux-climate-card,.xp-ux-range-row,.xp-ux-seat{border:1px solid #6787a165;border-radius:16px;background:#12253bca;padding:14px}
+.xp-ux-climate-card,.xp-ux-range-row,.xp-ux-seat{border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,#6787a165);border-radius:var(--ha-card-border-radius,16px);background:var(--frosted-glass-control-surface,#12253bca);padding:14px}
 .xp-ux-climate-caption{display:flex;justify-content:space-between;gap:9px;align-items:center}
 .xp-ux-climate-caption span{font-size:12px;color:#afc7e2}
 .xp-ux-temp-line{display:flex;gap:18px;align-items:center;justify-content:center;margin:12px auto}
@@ -681,7 +681,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 .xp-ux-notice{margin:12px 0 0;border-radius:12px;background:#12374f;padding:9px;font-size:12px}
 .xp-ux-charge-actions{position:absolute;z-index:12;bottom:3.2%;left:3%;right:3%;display:flex;justify-content:flex-start;gap:10px;align-items:center}
 .xp-ux-charge-stop{border:1px solid #11ddc1;border-radius:14px;background:#033b3ebd;color:#9ff7eb;min-height:50px;padding:9px 16px;display:inline-flex;gap:9px;align-items:center;justify-content:center;white-space:nowrap}
-.xp-ux-charge-limit{border:1px solid #6f9abb73;background:#081e37e3;border-radius:14px;min-height:50px;display:flex;flex:1;max-width:450px;min-width:150px;flex-direction:column;gap:3px;padding:7px 13px}
+.xp-ux-charge-limit{border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,#6f9abb73);background:var(--frosted-glass-control-surface,#081e37e3);border-radius:var(--ha-card-border-radius,14px);min-height:50px;display:flex;flex:1;max-width:450px;min-width:150px;flex-direction:column;gap:3px;padding:7px 13px}
 .xp-ux-charge-limit span{display:flex;justify-content:space-between;font-size:13px}
 .xp-ux-charge-limit input{height:17px}
 @media(max-width:850px){
@@ -746,7 +746,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 .xp-ux-vehicle-panel{margin-top:10px}
 .xp-ux-vehicle-panel h3{font-size:16px;margin:18px 0 10px}
 .xp-ux-vehicle-statuses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.xp-ux-vehicle-state{border:1px solid #517a977c;background:#11233a;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.xp-ux-vehicle-state{border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,#517a977c);background:var(--frosted-glass-control-surface,#11233a);border-radius:var(--ha-card-border-radius,14px);padding:12px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .xp-ux-vehicle-state small{font-size:12px;color:#a4bcce}
 .xp-ux-vehicle-state strong{font-size:14px;overflow-wrap:anywhere}
 .xp-ux-vehicle-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -764,7 +764,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 .xp-ux-cabin-portrait .xp-ux-rear_left{left:28%;top:77%}
 .xp-ux-cabin-portrait .xp-ux-rear_right{left:72%;top:77%}
 .xp-ux-port-panel{padding:12px;max-width:590px;margin:auto}
-.xp-ux-port-state{display:flex;align-items:center;gap:18px;border:1px solid #4b77976e;border-radius:18px;background:#122640;padding:20px}
+.xp-ux-port-state{display:flex;align-items:center;gap:18px;border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,#4b77976e);border-radius:var(--ha-card-border-radius,18px);background:var(--frosted-glass-control-surface,#122640);padding:20px}
 .xp-ux-port-state>div{display:flex;flex-direction:column;gap:6px}
 .xp-ux-port-state small{opacity:.75}
 .xp-ux-port-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
@@ -773,7 +773,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 
 .xp-ux-dock-action:disabled{opacity:.4;cursor:not-allowed}
 .xp-ux-climate-bottom{margin-top:12px}
-.xp-ux-seat-sheet{margin:12px 0;padding:12px;background:#14253adf;border:1px solid #4a88ad;border-radius:18px}
+.xp-ux-seat-sheet{margin:12px 0;padding:12px;background:var(--frosted-glass-control-surface,#14253adf);border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,#4a88ad);border-radius:var(--ha-card-border-radius,18px)}
 .xp-ux-sheet-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .xp-ux-sheet-title button{border:1px solid #507d99;background:#19354b;padding:8px 12px;border-radius:12px}
 .xp-ux-access-panel{padding:16px 3px}
@@ -781,7 +781,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 .xp-ux-access-head h3{margin:0 0 6px;font-size:21px}
 .xp-ux-access-head p{margin:0;color:#abc1d2}
 .xp-ux-access-states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
-.xp-ux-access-state{border:1px solid #61849a59;background:#173047ab;border-radius:12px;padding:11px;display:flex;justify-content:space-between;gap:7px}
+.xp-ux-access-state{border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,#61849a59);background:var(--frosted-glass-control-surface,#173047ab);border-radius:var(--ha-card-border-radius,12px);padding:11px;display:flex;justify-content:space-between;gap:7px}
 .xp-ux-access-state span{color:#aec4d5}
 .xp-ux-access-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .xp-ux-access-buttons button{border:1px solid #467e9a;background:#12445a;padding:12px 16px;border-radius:14px;display:inline-flex;align-items:center;gap:8px;min-height:48px;flex:1}
