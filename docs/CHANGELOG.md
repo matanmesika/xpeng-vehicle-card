@@ -1,5 +1,10 @@
 # XPENG Dashboard changelog
 
+## v1.0.14 — Stable (2026-11-29)
+
+- Pop-up header: no dark block behind the title and Back button; the header sits on the pop-up's own glass.
+- The page behind an open pop-up no longer scrolls (mouse wheel, touch and scroll keys), like Home Assistant's own dialogs; only the pop-up's content scrolls. No changes to options, entities or vehicle commands.
+
 ## v1.0.13 — Stable (2026-11-29)
 
 - Pop-ups without a theme value now use the card's dark blue at 60% with a 10px blur (the same strength as the rest of the dashboard), and the small info pop-up next to the gear follows the theme too. Themes that set `--card-popup-background` and `--card-popup-backdrop-filter` control all of them. CSS only; no changes to options, entities or vehicle commands.
