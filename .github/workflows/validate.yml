@@ -18,7 +18,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: plugin
-          # The upstream images check validates the latest release, not always a PR.
-          # Exact model-year artwork is checked separately by the blocking browser
-          # acceptance workflow; do not claim images are released without it.
-          ignore: images
