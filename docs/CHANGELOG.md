@@ -1,5 +1,9 @@
 # XPENG Dashboard changelog
 
+## v1.0.16 — Stable (2026-11-30)
+
+- The repository now runs the HACS validation action on every change, ahead of joining the HACS default store. No changes to the card, its options or entities.
+
 ## v1.0.15 — Stable (2026-11-29)
 
 - The page scrolls again while a pop-up is open (it was locked in v1.0.14). The pop-up stays in its place on the card and moves with the card. The pop-up header keeps the v1.0.14 fix (no dark block). No changes to options, entities or vehicle commands.
