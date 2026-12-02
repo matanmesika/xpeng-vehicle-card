@@ -4998,3 +4998,8 @@ background:transparent!important;
 /* Hover, the same on every card of the owner's: a soft shadow and a mint ring on whatever can be tapped, tabs included. */
 .xp-scene :where(button,[role=button],[role=tab],select,.xp-ux-cycle,.xp-more-trigger,.xp-extra-tile){transition:box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
 .xp-scene :where(button,[role=button],[role=tab],select,.xp-ux-cycle,.xp-more-trigger,.xp-extra-tile):not(:disabled):hover{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--xp-mint,#19efb3) 45%,transparent)}
+
+/* Pop-ups open in the middle of the card, only as tall as what they show, and grow smoothly when what they show
+   grows (like the author's other cards). The map pop-up keeps the full height for the map. */
+:host .xp-ux-modal:not(.xp-ux-modal-map){inset:auto 2.5%;top:50%;max-height:96%;transform:translateY(-50%);animation:xp-ux-pop .22s ease-out;interpolate-size:allow-keywords;transition:height .25s ease}
+@keyframes xp-ux-pop{from{opacity:0;transform:translateY(-50%) scale(.96)}to{opacity:1;transform:translateY(-50%) scale(1)}}
