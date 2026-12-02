@@ -1,5 +1,9 @@
 # XPENG Dashboard changelog
 
+## v1.0.18 — Stable (2026-12-02)
+
+- Pop-ups open in the middle of the card, only as tall as what they show, and grow smoothly when what they show grows, like the owner's other cards. The map pop-up keeps the full height for the map. CSS only; no changes to options, entities or vehicle commands.
+
 ## v1.0.17 — Stable (2026-12-02)
 
 - Hover, the same on all of the owner's cards: every button, tab and tile you can tap glows softly with a mint ring when the mouse is over it. CSS only; no changes to options, entities or vehicle commands.
