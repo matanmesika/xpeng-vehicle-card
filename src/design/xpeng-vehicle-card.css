@@ -4995,3 +4995,6 @@ background:transparent!important;
 /* The pop-up header sits on the pop-up's own glass: a second surface layer drew a dark block. */
 .xp-scene .xp-ux-modal .xp-ux-modal-head{background:transparent}
 .xp-meta-popover{background:var(--card-popup-background,rgba(6,24,41,.6))!important;backdrop-filter:var(--card-popup-backdrop-filter,blur(10px) saturate(1.2));-webkit-backdrop-filter:var(--card-popup-backdrop-filter,blur(10px) saturate(1.2))}
+/* Hover, the same on every card of the owner's: a soft shadow and a mint ring on whatever can be tapped, tabs included. */
+.xp-scene :where(button,[role=button],[role=tab],select,.xp-ux-cycle,.xp-more-trigger,.xp-extra-tile){transition:box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+.xp-scene :where(button,[role=button],[role=tab],select,.xp-ux-cycle,.xp-more-trigger,.xp-extra-tile):not(:disabled):hover{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--xp-mint,#19efb3) 45%,transparent)}
