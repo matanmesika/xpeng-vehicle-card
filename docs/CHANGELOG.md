@@ -1,5 +1,9 @@
 # XPENG Dashboard changelog
 
+## v1.0.17 — Stable (2026-12-02)
+
+- Hover, the same on all of the owner's cards: every button, tab and tile you can tap glows softly with a mint ring when the mouse is over it. CSS only; no changes to options, entities or vehicle commands.
+
 ## v1.0.16 — Stable (2026-11-30)
 
 - The repository now runs the HACS validation action on every change, ahead of joining the HACS default store. No changes to the card, its options or entities.
