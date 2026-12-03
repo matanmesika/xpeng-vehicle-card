@@ -151,7 +151,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 .xp-ux-dock-action ha-icon{color:#99caff}
 .xp-ux-dock-action small{font-size:10px;white-space:nowrap}
 .xp-ux-dock-action:hover,.xp-ux-dock-action:focus-visible{border-color:#1debca;background:#124965}
-.xp-ux-modal{position:absolute;z-index:35;inset:2% 2.5%;padding:16px 20px 25px;overflow:auto;overscroll-behavior:contain;direction:rtl;background:var(--ha-dialog-surface-background,rgba(2,11,21,.82));border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,#6580a388);border-radius:var(--ha-card-border-radius,24px);-webkit-backdrop-filter:var(--ha-dialog-surface-backdrop-filter,blur(14px));backdrop-filter:var(--ha-dialog-surface-backdrop-filter,blur(14px))}
+.xp-ux-modal{position:absolute;z-index:35;inset:2% 2.5%;padding:16px 20px 25px;overflow:auto;overscroll-behavior:auto;direction:rtl;background:var(--ha-dialog-surface-background,rgba(2,11,21,.82));border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,#6580a388);border-radius:var(--ha-card-border-radius,24px);-webkit-backdrop-filter:var(--ha-dialog-surface-backdrop-filter,blur(14px));backdrop-filter:var(--ha-dialog-surface-backdrop-filter,blur(14px))}
 .xp-ux-modal-head{display:flex;align-items:center;gap:15px}
 .xp-ux-modal-head h2{margin:0;flex:1;}
 .xp-ux-modal-head span{color:#b4c8df;font-size:13px}
@@ -680,7 +680,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 .xp-ux-map-actions button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px}
 .xp-ux-modal-trunk .xp-ux-access-buttons button{min-height:48px}
 
-.xp-diagnostics-scroll{max-height:min(440px,55vh);overflow-y:auto;overscroll-behavior:contain;display:grid;gap:5px;direction:ltr}
+.xp-diagnostics-scroll{max-height:min(440px,55vh);overflow-y:auto;overscroll-behavior:auto;display:grid;gap:5px;direction:ltr}
 .xp-entity-diagnostic{min-width:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(70px,1fr);gap:9px;align-items:center;text-align:left}
 .xp-entity-diagnostic span{font-size:11px;overflow-wrap:anywhere}
 .xp-entity-diagnostic b{font-size:12px;text-align:right}
@@ -1465,7 +1465,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 }
 .xp-ux-modal{
  overflow-y:auto;-webkit-overflow-scrolling:touch;
- touch-action:pan-y;overscroll-behavior-y:contain;
+ touch-action:pan-y;overscroll-behavior-y:auto;
 }
 .xp-ux-modal-extras .xp-extra-body{width:min(900px,100%);}
 .xp-ux-modal-map .xp-ux-map-stage{
@@ -1668,7 +1668,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 }
 .xp-ux-modal-extras .xp-extra-diagnostics-layout .xp-diagnostics-scroll{align-content:start;
  overflow-y:auto!important;overflow-x:hidden!important;
- overscroll-behavior:contain;touch-action:pan-y!important;
+ overscroll-behavior:auto;touch-action:pan-y!important;
  border:1px solid #618eb078;border-radius:12px;
  background:#071f35b3;padding:7px;scrollbar-gutter:stable
 }
@@ -2120,7 +2120,7 @@ button:focus-visible{outline:2px solid #81bbff;outline-offset:3px}
 @container xpeng-layout (max-width:850px){
  .xp-scene .xp-ux-modal:has(.xp-help-intro):not(.xp-ux-modal-map):not(:has(.xp-extra-diagnostics-layout)){
   overflow-y:auto!important;overflow-x:hidden!important;
-  overscroll-behavior:contain;touch-action:pan-y
+  overscroll-behavior:auto;touch-action:pan-y
  }
  .xp-ux-modal:has(.xp-help-intro):not(.xp-ux-modal-map):not(:has(.xp-extra-diagnostics-layout))>.xp-ux-modal-content{
   flex:0 0 auto!important;min-height:auto!important;overflow:visible!important
@@ -4332,7 +4332,7 @@ background:transparent!important;
 }
 @container xpeng-layout (max-width:850px){
  .xp-scene .xp-ux-modal .xp-ux-modal-content{
-  overflow-y:auto!important;min-height:0!important;overscroll-behavior:contain;
+  overflow-y:auto!important;min-height:0!important;overscroll-behavior:auto;
   -webkit-overflow-scrolling:touch;
  }
 }
