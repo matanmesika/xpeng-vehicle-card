@@ -978,7 +978,10 @@ async function main(){
  for(const [action,name] of [['climate','climate-mobile'],['maintenance','maintenance-mobile'],['map','location-mobile']]){
    await car.locator('button[data-xp-open="'+action+'"]').first().click();
    assert.ok(await car.locator('.xp-ux-modal-'+action).count(),action+' modal missing');
-   const arrow=await car.locator('.xp-ux-modal-'+action+' button[data-xp-close]').evaluate(button=>{
+   const arrow=await car.locator('.xp-ux-modal-'+action+' button[data-xp-close]').evaluate(async button=>{
+     // The pop-up opens with a short scale(.96) animation; measure the settled size.
+     const root=button.getRootNode();
+     await Promise.all((root.getAnimations?root.getAnimations():document.getAnimations()).map(a=>a.finished.catch(()=>{})));
      const icon=button.querySelector('ha-icon');
      return {aria:button.getAttribute('aria-label'),icon:icon?.getAttribute('icon'),
        text:button.textContent.trim(),size:button.getBoundingClientRect().width};
