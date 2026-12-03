@@ -1,5 +1,9 @@
 # XPENG Dashboard changelog
 
+## v1.0.19 — Stable (2026-12-03)
+
+- The page scrolls with the mouse over the card again: the card and its pop-ups no longer hold the page scroll (`overscroll-behavior` is `auto`, so a list inside still scrolls first and then the page). CSS only; no changes to options, entities or vehicle commands.
+
 ## v1.0.18 — Stable (2026-12-02)
 
 - Pop-ups open in the middle of the card, only as tall as what they show, and grow smoothly when what they show grows, like the owner's other cards. The map pop-up keeps the full height for the map. CSS only; no changes to options, entities or vehicle commands.
