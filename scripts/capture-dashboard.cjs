@@ -118,15 +118,22 @@ async function main(){
  page.on('requestfailed',request=>console.warn('Browser request failed',request.url(),request.failure()));
  page.on('console',msg=>{if(msg.type()==='error')console.warn('Browser console error',msg.text());});
  let imagesServed=0;
- // Never use remote 'main' images for this branch: serve the exact checked-out artwork.
- await page.route('https://raw.githubusercontent.com/matanmesika/xpeng-vehicle-card/main/assets/**',async route=>{
-   const suffix=decodeURIComponent(route.request().url().split('/main/assets/')[1]||'');
+ // Serve release-pinned artwork from the matching local Git tag.
+ await page.route('https://raw.githubusercontent.com/matanmesika/xpeng-vehicle-card/**',async route=>{
+   const match=new URL(route.request().url()).pathname.match(/^\\/matanmesika\\/xpeng-vehicle-card\\/(main|v\\d+\\.\\d+\\.\\d+)\\/assets\\/(.+)$/);
+   if(!match)return route.fulfill({status:404,body:'Unknown artwork reference'});
+   const [,ref,raw]=match;
+   const suffix=decodeURIComponent(raw);
    const local=path.resolve(ROOT,'assets',suffix);
-   if(!local.startsWith(path.join(ROOT,'assets')+path.sep)||!fs.existsSync(local)){
-      return route.fulfill({status:404,body:'Asset missing'});
+   if(!local.startsWith(path.join(ROOT,'assets')+path.sep))return route.fulfill({status:404,body:'Invalid asset'});
+   try {
+     const body=ref==='main' ? fs.readFileSync(local) : require('node:child_process').execFileSync(
+       'git',['show',ref+':assets/'+suffix],{cwd:ROOT,maxBuffer:10*1024*1024});
+     imagesServed++;
+     return route.fulfill({status:200,body,contentType:local.endsWith('.webp')?'image/webp':'image/png'});
+   } catch (_) {
+     return route.fulfill({status:404,body:'Asset missing from release'});
    }
-   imagesServed++;
-   return route.fulfill({status:200,path:local,contentType:local.endsWith('.webp')?'image/webp':'image/png'});
  });
  await page.setContent(`<!doctype html><html lang="en"><head><meta charset="utf-8">
  <style>html,body{margin:0;padding:0;background:#06111f;color:white}
