@@ -1,0 +1,31 @@
+name: Review pinned artwork screenshots
+on:
+  push:
+    branches: [review/pinned-artwork]
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser tools
+        run: |
+          npm install --prefix /tmp/xpeng-capture --no-audit --no-fund playwright@1.56.1 @mdi/js@7.4.47
+          /tmp/xpeng-capture/node_modules/.bin/playwright install --with-deps chromium
+      - name: Capture rendered dashboard using demo states
+        env:
+          PLAYWRIGHT_MODULE: /tmp/xpeng-capture/node_modules/playwright
+        run: timeout 180s node scripts/capture-dashboard.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xpeng-pinned-artwork-review
+          path: docs/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 30
