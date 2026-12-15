@@ -120,10 +120,12 @@ async function main(){
  let imagesServed=0;
  // Serve release-pinned artwork from the matching local Git tag.
  await page.route('https://raw.githubusercontent.com/matanmesika/xpeng-vehicle-card/**',async route=>{
-   const match=new URL(route.request().url()).pathname.match(/^\\/matanmesika\\/xpeng-vehicle-card\\/(main|v\\d+\\.\\d+\\.\\d+)\\/assets\\/(.+)$/);
-   if(!match)return route.fulfill({status:404,body:'Unknown artwork reference'});
-   const [,ref,raw]=match;
-   const suffix=decodeURIComponent(raw);
+   const parts=new URL(route.request().url()).pathname.split('/');
+   const ref=parts[3];
+   if(parts[1]!=='matanmesika'||parts[2]!=='xpeng-vehicle-card'||parts[4]!=='assets'||
+      !(ref==='main'||/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(ref)))
+     return route.fulfill({status:404,body:'Unknown artwork reference'});
+   const suffix=decodeURIComponent(parts.slice(5).join('/'));
    const local=path.resolve(ROOT,'assets',suffix);
    if(!local.startsWith(path.join(ROOT,'assets')+path.sep))return route.fulfill({status:404,body:'Invalid asset'});
    try {
