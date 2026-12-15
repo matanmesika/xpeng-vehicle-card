@@ -26,7 +26,7 @@ jobs:
 
       - name: Validate JavaScript and metadata
         env:
-          G6_REVIEW_BASE: refs/tags/v1.0.4-beta.10
+          G6_REVIEW_BASE: refs/tags/v1.0.19
         shell: bash
         run: |
           set -euo pipefail
