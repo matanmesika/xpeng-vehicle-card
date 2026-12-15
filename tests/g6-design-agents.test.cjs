@@ -78,8 +78,12 @@ test('Behavior Guardian: JS and vehicle assets do not change from the accepted b
  }
  const sendSig=' async xpSend(domain,service,suffix,value,verifiedDirectTap=false){';
  const oldSend=withoutDisplayCopy(method(sendSig)(reference));
- const newSend=withoutDisplayCopy(method(sendSig)(source)).replace(",'honk_horn','flash_lights'","");
- assert.equal(newSend,oldSend,'Only two verified direct map actions may extend xpSend');
+ const newSend=withoutDisplayCopy(method(sendSig)(source));
+ // The accepted baseline may already contain these actions. Only allow the
+ // exact addition when they are absent from that baseline.
+ const comparable=oldSend.includes(",'honk_horn','flash_lights'")
+   ? newSend : newSend.replace(",'honk_horn','flash_lights'","");
+ assert.equal(comparable,oldSend,'Only two verified direct map actions may extend xpSend');
  assert.match(method(sendSig)(source),/verifiedDirectTap&&/);
  assert.match(source,/if\(\['honk_horn','flash_lights'\]\.includes\(action\)\)this\.xpMapDirectAction\(action\)/);
  assert.match(source,/this\._xpMapPending\.has\(suffix\)/);
