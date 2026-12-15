@@ -29,6 +29,8 @@ jobs:
           node --check src/xpeng-vehicle-card.js
           node --check dist/xpeng-vehicle-card.js
           cmp src/xpeng-vehicle-card.js dist/xpeng-vehicle-card.js
+          node tools/build_vehicle_card.mjs --check
+          node --test
           python -m json.tool hacs.json >/dev/null
           python -m json.tool data/model-artwork.json >/dev/null
           python -m json.tool data/vehicle-art-inventory.json >/dev/null
